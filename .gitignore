@@ -1,0 +1,49 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+**/build/
+local.properties
+secrets.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+*.iml
+
+# IDE
+.idea/
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Signing / secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+google-services.json
+*.env
+.env
+.env.*
+credentials.json
+**/local.properties
+
+# Native / vendor binaries (not this app)
+*.aar
+*.so
+libs/
+
+# Local inference host artifacts
+host/bin/
+host/models/
+host/*.zip
+*.gguf
+*.ggml
+*.bin
+!gradle/wrapper/gradle-wrapper.jar

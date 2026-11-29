@@ -142,6 +142,34 @@ class ClaimCheckerTest {
         val flags = ClaimChecker.flaggedClaims("Improved CI/CD using GitHub Actions.", lexicon, listOf("ci/cd", "docker"))
         assertTrue(flags.isEmpty())
     }
+
+    @Test
+    fun doesNotTreatJavaScriptAsEvidenceForJava() {
+        val evidence = listOf(
+            EvidenceItem("profile", EvidenceSource.PROFILE, "Skills", "JavaScript", listOf("JavaScript")),
+        )
+        val flags = ClaimChecker.flaggedClaims(
+            "Built production services in JavaScript and Java.",
+            ClaimChecker.lexicon(evidence),
+            listOf("Java"),
+        )
+
+        assertTrue(flags.any { it.contains("Java", ignoreCase = true) })
+    }
+
+    @Test
+    fun doesNotMatchShortSkillInsideAnotherWord() {
+        val evidence = listOf(
+            EvidenceItem("profile", EvidenceSource.PROFILE, "Skills", "Ongoing projects", listOf("ongoing")),
+        )
+        val flags = ClaimChecker.flaggedClaims(
+            "I have Go and ongoing project experience.",
+            ClaimChecker.lexicon(evidence),
+            listOf("Go"),
+        )
+
+        assertTrue(flags.any { it.contains("Go", ignoreCase = true) })
+    }
 }
 
 class JobNormalizerTest {

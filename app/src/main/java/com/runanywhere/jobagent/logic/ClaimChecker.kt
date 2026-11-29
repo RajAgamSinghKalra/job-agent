@@ -20,8 +20,8 @@ object ClaimChecker {
         for (skill in forbiddenIfMissing) {
             val key = skill.lowercase().trim()
             if (key.isBlank()) continue
-            val inResume = lower.contains(key)
-            val inLexicon = lexicon.contains(key) || lexicon.any { it.contains(key) || key.contains(it) && it.length >= 4 }
+            val inResume = containsSkill(lower, key)
+            val inLexicon = lexicon.any { containsSkill(it, key) || containsSkill(key, it) }
             if (inResume && !inLexicon) {
                 flags += "Introduced unsupported skill: $skill"
             }
@@ -48,5 +48,10 @@ object ClaimChecker {
     private fun addTokens(into: MutableSet<String>, text: String) {
         tokenSplit.split(text.lowercase()).filter { it.length >= 2 }.forEach { into += it }
         text.lowercase().split(",", "/", "|", "\n").map { it.trim() }.filter { it.length in 2..40 }.forEach { into += it }
+    }
+
+    private fun containsSkill(text: String, skill: String): Boolean {
+        val escaped = Regex.escape(skill.trim())
+        return Regex("(?<![a-z0-9])$escaped(?![a-z0-9])", RegexOption.IGNORE_CASE).containsMatchIn(text)
     }
 }
